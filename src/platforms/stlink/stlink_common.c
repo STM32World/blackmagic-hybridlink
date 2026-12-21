@@ -112,6 +112,13 @@ uint32_t detect_rev(void)
 void platform_request_boot(void)
 {
 #if defined(ST_BOOTLOADER)
+	/*
+	 * Ask a hybridlink bootloader to stay in DFU after this reset: mailbox at
+	 * RAM top - 16 bytes, magic and its complement. Harmless under ST's bootloader.
+	 */
+	volatile uint32_t *const hybridlink_mailbox = (volatile uint32_t *)(0x20000000U + (20U * 1024U) - 16U);
+	hybridlink_mailbox[0] = 0xd0f0b007U;
+	hybridlink_mailbox[1] = ~0xd0f0b007U;
 	/* Disconnect USB cable by resetting USB Device */
 	rcc_periph_reset_pulse(RST_USB);
 	scb_reset_system();
