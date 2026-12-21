@@ -1,0 +1,57 @@
+name: hybridlink build
+
+on:
+  push:
+    branches: ['hybridlink']
+    tags: ['v*-hybridlink*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Setup ARM GCC
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: '15.2.Rel1'
+
+      - name: Setup Meson + Ninja
+        run: |
+          sudo apt install -y python3-pip python3-setuptools python3-wheel
+          sudo python3 -m pip install meson ninja
+        working-directory: ${{ runner.temp }}
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Build
+        run: |
+          git fetch --tags --force
+          meson setup build --cross-file cross-file/hybridlink.ini
+          meson compile -C build
+          mkdir artefacts
+          cp build/blackmagic_stlink_firmware.bin artefacts/blackmagic_hybridlink_firmware.bin
+          cp build/blackmagic_stlink_firmware.elf artefacts/blackmagic_hybridlink_firmware.elf
+          arm-none-eabi-size build/blackmagic_stlink_firmware.elf
+
+      - name: Archive
+        uses: actions/upload-artifact@v6
+        with:
+          name: blackmagic_hybridlink_firmware
+          path: artefacts/*
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" artefacts/* \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "Black Magic Debug for hybridlink probes, built from ${GITHUB_SHA} (source: this tag). See HYBRIDLINK.md for installing and switching back. GPLv3."

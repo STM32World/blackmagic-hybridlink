@@ -1,5 +1,9 @@
 # Black Magic Debug
 
+> **Unofficial downstream build for hybridlink probes, see [HYBRIDLINK.md](HYBRIDLINK.md).**
+> Not affiliated with or supported by the Black Magic Debug project; report problems with this
+> build here, not upstream. The original project is at https://codeberg.org/blackmagic-debug/blackmagic.
+
 The Black Magic Debug suite is a self-contained debugger for microcontrollers which needs no config
 files and auto-detects plus configures the connected targets. It is designed to be fast and easy to use.
 
@@ -15,7 +19,6 @@ This includes support for ARM and RISC-V devices, the complete list can be found
 [![Discord](https://img.shields.io/discord/613131135903596547?logo=discord)](https://discord.gg/P7FYThy)
 [![Current release](https://codeberg.org/blackmagic-debug/blackmagic/badges/release.svg)](https://codeberg.org/blackmagic-debug/blackmagic/releases)
 [![CI status](https://ci.codeberg.org/api/badges/16587/status.svg)](https://ci.codeberg.org/repos/16587)
-[![AI free project](https://badges.ws/badge/NO-AI-ff0000)](https://codeberg.org/blackmagic-debug/blackmagic/src/branch/main/CODE_OF_CONDUCT.md#strict-no-llm-no-ai-policy)
 
 Table of contents:
 
