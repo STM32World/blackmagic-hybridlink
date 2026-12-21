@@ -19,7 +19,7 @@ and Black Magic Debug can then be swapped over USB, without an SWD programmer.
   targets Cortex-M, STM32 and RP2040/RP2350.
 - `.github/workflows/hybridlink.yml`: builds the firmware and attaches it to releases.
 
-The `hybridlink` branch is upstream `main` plus these commits.
+The `master` branch is upstream `main` plus these commits.
 
 ## Switching
 

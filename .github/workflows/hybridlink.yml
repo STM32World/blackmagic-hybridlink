@@ -2,7 +2,7 @@ name: hybridlink build
 
 on:
   push:
-    branches: ['hybridlink']
+    branches: ['master']
     tags: ['v*-hybridlink*']
   workflow_dispatch:
 
