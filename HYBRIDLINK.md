@@ -47,5 +47,7 @@ The image is `build/blackmagic_stlink_firmware.bin`. More target families can be
 
 ## License
 
-Black Magic Debug is GPLv3 (see `COPYING`), and so is this build. The hybridlink firmware itself is a
+Black Magic Debug is GPLv3 or later (`LICENSE`, the same text as upstream's `COPYING`), and so is
+this build. A few files are under BSD-3-Clause or MIT (`COPYING-BSD`, `COPYING-MIT`) as marked in
+their headers. The hybridlink firmware itself is a
 separate MIT-licensed program; the two are never linked together.
